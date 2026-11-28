@@ -23,6 +23,12 @@ function collectionDiv() {
     const frm = collectionForm();
     newDiv.appendChild(frm);
     div.appendChild(newDiv);
+
+    // Focus on first input when DOM loaded
+    const firstInput = document.querySelector('input#name');
+    setTimeout(() => {
+      firstInput.focus();
+    }, 0);
   })
   div.appendChild(addBtn);
 

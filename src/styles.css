@@ -3,24 +3,26 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-size: 1.03rem;
 }
 
 body {
   display: grid;
-  grid-template-rows: 40px 1fr;
+  grid-template-rows: 80px 1fr;
 }
 
 header>nav {
   display: flex;
   justify-content: right;
-  width: 300px;
+  width: 350px;
   background-color: white;
-  margin-left: 60px;
+  margin-left: 15px;
+  margin-top: 30px;
 }
 
 button#collections {
   background-image: url('./assets/Menu-Icon.png');
-  background-size: 20px 20px;
+  background-size: 30px 30px;
   background-color: cyan;
 }
 
@@ -31,24 +33,25 @@ button#to-do {
 
 button#collections,
 button#to-do {
-  height: 25px;
-  width: 25px;
+  height: 35px;
+  width: 35px;
 }
 
 div#content {
-  width: 300px;
-  margin-left: 60px;
+  width: 350px;
+  margin-left: 15px;
 }
 
 div.to-do {
   background-color: honeydew;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 32px 1fr;
+  grid-template-rows: 48px 1fr;
 }
 
 div.to-do>select {
   margin: 10px 0 0 10px;
+  width: 200px;
 }
 
 div.to-do>button,
@@ -72,7 +75,7 @@ div#content div[id] {
   border-top: solid white 5px;
   margin-bottom: 15px;
   display: grid;
-  grid-template-columns: 15px 1fr 30px;
+  grid-template-columns: 15px 1fr 35px;
 }
 
 div#content div[id] p {
@@ -87,7 +90,7 @@ div#content div[id]>p+p {
 
 div#content div[id]>button {
   grid-column: 3 / 4;
-  margin-right: 10px;
+  width: 24px;
 }
 
 form {
@@ -101,7 +104,7 @@ form.active {
 
 form.active div.form-field {
   display: grid;
-  grid-template-columns: 80px 170px;
+  grid-template-columns: 96px 210px;
   margin-bottom: 10px;
 }
 
@@ -124,7 +127,7 @@ form.active div.form-buttons {
 form.active button.save,
 form.active button.cancel,
 form.active button.delete {
-  width: 60px;
+  width: 80px;
   height: 30px;
   border-radius: 7px;
 }  

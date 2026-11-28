@@ -40,6 +40,12 @@ function toDoDiv() {
     newDiv.appendChild(frm);
     disableContext(true);
     div.appendChild(newDiv);
+
+    // Focus on first input when DOM loaded
+    const firstInput = document.querySelector('input#title');
+    setTimeout(() => {
+      firstInput.focus();
+    }, 0);
   })
   div.appendChild(addBtn);
 
