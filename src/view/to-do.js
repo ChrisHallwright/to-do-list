@@ -93,9 +93,11 @@ function listToDos(coll) {
   return toDosDiv;
 }
 
-ToDo.prototype.display = function () {
+ToDo.prototype.display = function (selColl) {
+  // Create a div for this to-do item's display
   let oneTD = document.createElement('div');
-  // Prefix the ids with letters to ensure they are valid
+  // Create div id for detail form actions, prefixing
+  // the id with letters to ensure its validity as an id
   oneTD.id = `ID${this.id}`;
 
   let el;
@@ -115,7 +117,7 @@ ToDo.prototype.display = function () {
 
   el = document.createElement('p');
   let coll = this.collection;
-  if (coll === 'Default') {
+  if (coll === selColl) {
     coll = '';
   }
   let dd = this.dueDate;
