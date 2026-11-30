@@ -1,6 +1,6 @@
 import ToDo from "../model/to-do.js";
 import Collection from "../model/collection.js";
-import { startOfToday, addDays, differenceInCalendarDays } from "date-fns";
+import { startOfToday, addDays, differenceInCalendarDays, getDate } from "date-fns";
 import { setParameter, getParameter } from '../model/parameter.js';
 
 ToDo.loadAll();
@@ -74,16 +74,11 @@ function listToDos(coll) {
       && differenceInCalendarDays(dayPlus2, td.dueDate) > 0;
   })
 
-  // Sort so that due items appear first and done items appear last
-  toDoArray.sort((a, b) => {
-    const aTruth = a.done ||
-      !(a.done === false && a.dueDate != null
-        && differenceInCalendarDays(dayPlus2, a.dueDate) > 0);
-    const bTruth = b.done ||
-      b.done === false && b.dueDate != null
-      && differenceInCalendarDays(dayPlus2, b.dueDate) > 0;
-    return aTruth - bTruth;
-  });
+  // Sort by any due date
+  toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate)});
+
+  // Then sort so that done items appear last
+  toDoArray.sort((a, b) => { return a.done - b.done });
 
   let td;
   for (td of toDoArray) {
