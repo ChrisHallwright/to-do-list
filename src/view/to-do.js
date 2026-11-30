@@ -65,22 +65,25 @@ function disableContext(boolSetting) {
 function listToDos(coll) {
   const toDosDiv = document.createElement('div');
   let toDoArray;
-  if (coll === 'Default') {
-    // Default listing should include to-dos due before end of tomorrow from 
-    //   non-Default collections
-    toDoArray = ToDo.all.filter(td => {
-      return td.collection === 'Default' ||
-        td.done === false && td.dueDate != null
-        && differenceInCalendarDays(addDays(startOfToday(), 2), td.dueDate) > 0;
-    })
-  } else {
-    toDoArray = ToDo.all.filter(td => {
-      return td.collection === coll;
-    })
-  }
+  // Listing should include to-dos due before end of tomorrow from 
+  //   other collections
+  const dayPlus2 = addDays(startOfToday(), 2);
+  toDoArray = ToDo.all.filter(td => {
+    return td.collection === coll ||
+      td.done === false && td.dueDate != null
+      && differenceInCalendarDays(dayPlus2, td.dueDate) > 0;
+  })
 
-  // Sort so that done items appear last
-  toDoArray.sort((a, b) => { return a.done - b.done });
+  // Sort so that due items appear first and done items appear last
+  toDoArray.sort((a, b) => {
+    const aTruth = a.done ||
+      !(a.done === false && a.dueDate != null
+        && differenceInCalendarDays(dayPlus2, a.dueDate) > 0);
+    const bTruth = b.done ||
+      b.done === false && b.dueDate != null
+      && differenceInCalendarDays(dayPlus2, b.dueDate) > 0;
+    return aTruth - bTruth;
+  });
 
   let td;
   for (td of toDoArray) {
