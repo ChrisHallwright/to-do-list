@@ -68,7 +68,6 @@ function toDoDiv() {
   // Button to add a new to-do
   const addBtn = document.createElement('button');
   addBtn.classList.add('add');
-  addBtn.textContent = '+';
   addBtn.title = 'Add new item';
   addBtn.addEventListener('click', (e) => {
     const newDiv = document.createElement('div');
@@ -95,7 +94,6 @@ function toDoDiv() {
 function disableContext(boolSetting) {
   for (let b of document.querySelectorAll(
     'button:not(.form-buttons>button), input[type="radio"]')) {
-//    '.detail-btn, input[type="radio"], div.to-do > select, div.to-do > button')) {
     b.disabled = boolSetting;
   }
 }

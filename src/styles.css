@@ -36,17 +36,50 @@ button#collections {
 }
 
 button#to-do {
-  background-image: url('./assets/to-do.png');
+  background-image: url('./assets/to-do.svg');
+}
+
+div.to-do button#clear {
+  background-image: url('./assets/clear.svg');
+}
+
+button.add {
+  background-image: url('./assets/add.svg');
 }
 
 button#copy,
 button#collections,
-button#to-do {
+button#to-do,
+div.to-do button#clear,
+button.add {
   border-style: none;
+  background-color: transparent;
+}
+
+button#copy,
+button#collections {
   height: 35px;
   width: 35px;
-  background-size: 35px 35px;
-  background-color: transparent;
+}
+
+button#to-do {
+  height: 30px;
+  width: 30px;
+}
+
+div.to-do button#clear {
+  height: 30px;
+  width: 30px;
+  justify-self: center;
+  margin: 10px 0 10px 10px;
+}
+
+div.to-do button.add,
+div.collection button.add {
+  height: 30px;
+  width: 30px;
+  justify-self: right;
+  margin: 10px 10px;
 }
 
 div#content {
@@ -64,26 +97,6 @@ div.to-do {
 div.to-do>select {
   margin: 10px 0 0 10px;
   width: 200px;
-}
-
-div.to-do button#clear {
-  background-image: url('./assets/clear.svg');
-  height: 30px;
-  width: 30px;
-  border-style: none;
-  justify-self: center;
-  margin: 10px 0 10px 10px;
-  background-color: transparent;
-}
-
-div.to-do button.add,
-div.collection button.add {
-  height: 30px;
-  width: 30px;
-  border-radius: 50%;
-  font-size: larger;
-  justify-self: right;
-  margin: 10px 10px;
 }
 
 div.to-do>div {

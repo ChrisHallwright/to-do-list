@@ -17,7 +17,6 @@ function collectionDiv() {
   // Button to add a new collection
   const addBtn = document.createElement('button');
   addBtn.classList.add('add');
-  addBtn.textContent = '+';
   addBtn.title = 'Add new item';
   addBtn.addEventListener('click', (e) => {
     const newDiv = document.createElement('div');
