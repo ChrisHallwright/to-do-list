@@ -30,8 +30,18 @@ function toDoDiv() {
   });
   div.appendChild(sel);
 
+  // Button to clear collection contents
+  const clearBtn = document.createElement('button');
+  clearBtn.id = 'clear';
+  clearBtn.title = 'Clear this collection';
+  clearBtn.addEventListener('click', (e) => {
+
+  });
+  div.appendChild(clearBtn);
+
   // Button to add a new to-do
   const addBtn = document.createElement('button');
+  addBtn.classList.add('add');
   addBtn.textContent = '+';
   addBtn.title = 'Add new item';
   addBtn.addEventListener('click', (e) => {

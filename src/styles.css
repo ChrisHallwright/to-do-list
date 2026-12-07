@@ -56,7 +56,7 @@ div#content {
 div.to-do {
   background-color: honeydew;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 48px 1fr;
 }
 
@@ -65,8 +65,17 @@ div.to-do>select {
   width: 200px;
 }
 
-div.to-do>button,
-div.collection>button {
+div.to-do button#clear {
+  background-image: url('./assets/clear.svg');
+  height: 30px;
+  width: 30px;
+  border-style: none;
+  justify-self: center;
+  margin: 10px 0 10px 10px;
+}
+
+div.to-do button.add,
+div.collection button.add {
   height: 30px;
   width: 30px;
   border-radius: 50%;
@@ -76,7 +85,7 @@ div.collection>button {
 }
 
 div.to-do>div {
-  grid-column: 1 / 3;
+  grid-column: 1 / 4;
   margin-top: 20px;
   margin-left: 10px;
 }
