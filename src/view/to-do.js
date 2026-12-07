@@ -75,6 +75,7 @@ function listToDos(coll) {
   })
 
   // Sort by any due date
+  toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate});
   toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate)});
 
   // Then sort so that done items appear last
