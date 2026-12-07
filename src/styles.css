@@ -23,7 +23,7 @@ header>nav {
 /* Icons from https://www.iconshock.com/freeicons/ */
 
 button#copy {
-  background-image: url('./assets/Copy-icon.png ');
+  background-image: url('./assets/copy.svg');
 }
 button#copy:active {
   background-color: #76ea93;
@@ -31,7 +31,7 @@ button#copy:active {
 }
 
 button#collections {
-  background-image: url('./assets/bx-collection.svg');
+  background-image: url('./assets/collections.svg');
 }
 
 button#to-do {
