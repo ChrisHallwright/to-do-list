@@ -46,6 +46,10 @@ class ToDo {
     ToDo.all.splice(i, 1);
   }
 
+  static allForColl(collName) {
+    return ToDo.all.filter((td => td.collection === collName));
+  }
+
 }
 
 export default ToDo;

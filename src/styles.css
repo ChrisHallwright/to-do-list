@@ -25,6 +25,7 @@ header>nav {
 button#copy {
   background-image: url('./assets/copy.svg');
 }
+
 button#copy:active {
   background-color: #76ea93;
   transform: scale(1.1);
@@ -140,7 +141,7 @@ form.active button.delete {
   width: 80px;
   height: 30px;
   border-radius: 7px;
-}  
+}
 
 form.active button.save {
   grid-row: 1 / 2;
@@ -162,6 +163,7 @@ form.active button.cancel {
   color: blue;
   border-color: blue;
 }
+
 form.active button.delete {
   grid-row: 2 / 3;
   grid-column: 1 / 3;
@@ -177,4 +179,8 @@ div.collection {
   background-color: cyan;
   display: grid;
   grid-template-rows: 50px 1fr;
+}
+
+div.collection>div p.coll-name {
+  width: 300px;
 }

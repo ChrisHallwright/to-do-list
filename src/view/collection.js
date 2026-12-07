@@ -57,6 +57,7 @@ Collection.prototype.display = function () {
   let el;
 
   el = document.createElement('p');
+  el.classList.add('coll-name');
   el.textContent = this.name;
   oneColl.appendChild(el);
 
