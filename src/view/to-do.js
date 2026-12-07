@@ -24,9 +24,9 @@ function toDoDiv() {
     sel.appendChild(opt);
   }
   sel.addEventListener('change', (e) => {
-    const l = listToDos(e.target.value);
+    const toDosDiv = listToDos(e.target.value);
     setParameter('collection-in-use', e.target.value);
-    div.replaceChild(l, div.childNodes[2]);
+    div.replaceChild(toDosDiv, div.childNodes[3]);
   });
   div.appendChild(sel);
 
