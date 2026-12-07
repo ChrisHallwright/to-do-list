@@ -46,6 +46,7 @@ button#to-do {
   height: 35px;
   width: 35px;
   background-size: 35px 35px;
+  background-color: transparent;
 }
 
 div#content {
@@ -72,6 +73,7 @@ div.to-do button#clear {
   border-style: none;
   justify-self: center;
   margin: 10px 0 10px 10px;
+  background-color: transparent;
 }
 
 div.to-do button.add,
