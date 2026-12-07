@@ -33,6 +33,7 @@ function toDoDiv() {
   // Button to add a new to-do
   const addBtn = document.createElement('button');
   addBtn.textContent = '+';
+  addBtn.title = 'Add new item';
   addBtn.addEventListener('click', (e) => {
     const newDiv = document.createElement('div');
     newDiv.id = 'new';
@@ -128,6 +129,7 @@ ToDo.prototype.display = function (selColl) {
   el = document.createElement('button');
   el.classList.add('detail-btn');
   el.textContent = '...';
+  el.title = 'Details of this item';
   el.addEventListener('click', (e) => {
     let frm = toDoForm('', this);
     disableContext(true);

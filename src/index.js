@@ -3,6 +3,11 @@ import './styles.css';
 import toDoDiv from './view/to-do.js';
 import collectionDiv from './view/collection.js';
 
+const copyBtn = document.querySelector('button#copy');
+copyBtn.addEventListener('click', async (e) => {
+  await navigator.clipboard.writeText("Text to copy");
+});
+
 const content = document.querySelector('#content');
 
 content.appendChild(toDoDiv());

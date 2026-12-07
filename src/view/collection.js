@@ -17,6 +17,7 @@ function collectionDiv() {
   // Button to add a new collection
   const addBtn = document.createElement('button');
   addBtn.textContent = '+';
+  addBtn.title = 'Add new item';
   addBtn.addEventListener('click', (e) => {
     const newDiv = document.createElement('div');
     newDiv.id = 'new';
@@ -61,6 +62,7 @@ Collection.prototype.display = function () {
 
   el = document.createElement('button');
   el.classList.add('detail-btn');
+  el.textContent = '...';
   // Default collection has special meaning - prevent modification
   if (this.name === 'Default') {
     el.disabled = true;

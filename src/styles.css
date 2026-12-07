@@ -13,28 +13,38 @@ body {
 
 header>nav {
   display: flex;
-  justify-content: right;
+  justify-content: space-between;
   width: 350px;
   background-color: white;
   margin-left: 15px;
   margin-top: 30px;
 }
 
+/* Icons from https://www.iconshock.com/freeicons/ */
+
+button#copy {
+  background-image: url('./assets/Copy-icon.png ');
+}
+button#copy:active {
+  background-color: #76ea93;
+  transform: scale(1.1);
+}
+
 button#collections {
-  background-image: url('./assets/Menu-Icon.png');
-  background-size: 30px 30px;
-  background-color: cyan;
+  background-image: url('./assets/bx-collection.svg');
 }
 
 button#to-do {
-  background-color: honeydew;
-  font-weight: 700;
+  background-image: url('./assets/to-do.png');
 }
 
+button#copy,
 button#collections,
 button#to-do {
+  border-style: none;
   height: 35px;
   width: 35px;
+  background-size: 35px 35px;
 }
 
 div#content {
