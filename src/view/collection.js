@@ -150,7 +150,7 @@ function collectionForm(coll = null) {
       if (nToDos > 0) {
         const stillToDoArray = toDoArray.filter(td => {
           return td.done === false;
-        })
+        });
         const nStillToDo = stillToDoArray.length;
         let msg = `For collection "${coll.name}" you have ${nToDos} to-dos`;
         if (nStillToDo == 0) {
@@ -168,7 +168,7 @@ function collectionForm(coll = null) {
         }
         toDoArray.forEach((td) => {
           td.destroy();
-        })
+        });
         setParameter('collection-in-use', 'Default');        
       }
 

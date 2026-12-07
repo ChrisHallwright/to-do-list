@@ -35,7 +35,33 @@ function toDoDiv() {
   clearBtn.id = 'clear';
   clearBtn.title = 'Clear this collection';
   clearBtn.addEventListener('click', (e) => {
-
+    const sel = document.querySelector('#collection-filter');
+    const toDoArray = ToDo.allForColl(sel.value);
+    const nToDos = toDoArray.length;
+    if (nToDos > 0) {
+      const stillToDoArray = toDoArray.filter(td => {
+        return td.done === false;
+      });
+      const nStillToDo = stillToDoArray.length;
+      let msg = `For collection "${sel.value}" you have ${nToDos} to-dos`;
+      if (nStillToDo == 0) {
+        msg += ' all of which are done.\nOk to delete them all?'
+      } else {
+        if (nStillToDo == nToDos) {
+          msg += ' none of which have been done.'
+        } else {
+          msg += ` of which ${nStillToDo} are still to do.`
+        }
+        msg += '\nAre you SURE you wish to delete them all?'
+      }
+      if (!window.confirm(msg)) {
+        return;
+      }
+      toDoArray.forEach((td) => {
+        td.destroy();
+      });
+      window.location.reload();
+    }
   });
   div.appendChild(clearBtn);
 
@@ -86,8 +112,8 @@ function listToDos(coll) {
   })
 
   // Sort by any due date
-  toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate});
-  toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate)});
+  toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate });
+  toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate) });
 
   // Then sort so that done items appear last
   toDoArray.sort((a, b) => { return a.done - b.done });
