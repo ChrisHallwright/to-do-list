@@ -111,7 +111,7 @@ function listToDos(coll) {
   })
 
   // Sort alphabetically
-  toDoArray.sort((a, b) => { return a.title - b.title });
+  toDoArray.sort((a, b) => a.title.localeCompare(b.title) );
 
   // Sort by any due date
   toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate });
