@@ -110,6 +110,9 @@ function listToDos(coll) {
       && differenceInCalendarDays(dayPlus2, td.dueDate) > 0;
   })
 
+  // Sort alphabetically
+  toDoArray.sort((a, b) => { return a.title - b.title });
+
   // Sort by any due date
   toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate });
   toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate) });
