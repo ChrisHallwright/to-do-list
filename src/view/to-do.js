@@ -93,7 +93,7 @@ function toDoDiv() {
 
 function disableContext(boolSetting) {
   for (let b of document.querySelectorAll(
-    'button:not(.form-buttons>button), input[type="radio"]')) {
+    'button:not(.form-buttons>button), input[type="radio"], select#collection-filter')) {
     b.disabled = boolSetting;
   }
 }
