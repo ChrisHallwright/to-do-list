@@ -1,7 +1,7 @@
 import ToDo from "../model/to-do.js";
 import Collection from "../model/collection.js";
-import { startOfToday, addDays, differenceInCalendarDays, getDate } from "date-fns";
 import { setParameter, getParameter } from '../model/parameter.js';
+import { startOfToday, addDays, differenceInCalendarDays, getDate } from "date-fns";
 
 ToDo.loadAll();
 
@@ -36,33 +36,11 @@ function toDoDiv() {
   clearBtn.title = 'Clear this collection';
   clearBtn.addEventListener('click', (e) => {
     const sel = document.querySelector('#collection-filter');
-    const toDoArray = ToDo.allForColl(sel.value);
-    const nToDos = toDoArray.length;
-    if (nToDos > 0) {
-      const stillToDoArray = toDoArray.filter(td => {
-        return td.done === false;
-      });
-      const nStillToDo = stillToDoArray.length;
-      let msg = `For collection "${sel.value}" you have ${nToDos} to-dos`;
-      if (nStillToDo == 0) {
-        msg += ' all of which are done.\nOk to delete them all?'
-      } else {
-        if (nStillToDo == nToDos) {
-          msg += ' none of which have been done.'
-        } else {
-          msg += ` of which ${nStillToDo} are still to do.`
-        }
-        msg += '\nAre you SURE you wish to delete them all?'
-      }
-      if (!window.confirm(msg)) {
-        return;
-      }
-      toDoArray.forEach((td) => {
-        td.destroy();
-      });
-      const toDosDiv = listToDos(sel.value);
-      div.replaceChild(toDosDiv, div.childNodes[3]);
+    if (!ToDo.clearAllForColl(sel.value)) {
+      return;
     }
+    const toDosDiv = listToDos(sel.value);
+    div.replaceChild(toDosDiv, div.childNodes[3]);
   });
   div.appendChild(clearBtn);
 

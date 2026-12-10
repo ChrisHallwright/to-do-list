@@ -50,6 +50,35 @@ class ToDo {
     return ToDo.all.filter((td => td.collection === collName));
   }
 
+  static clearAllForColl(collName) {
+    const toDoArray = ToDo.allForColl(collName);
+    const nToDos = toDoArray.length;
+    if (nToDos > 0) {
+      const stillToDoArray = toDoArray.filter(td => {
+        return td.done === false;
+      });
+      const nStillToDo = stillToDoArray.length;
+      let msg = `For collection "${collName}" you have ${nToDos} to-dos`;
+      if (nStillToDo == 0) {
+        msg += ' all of which are done.\nOk to delete them all?'
+      } else {
+        if (nStillToDo == nToDos) {
+          msg += ' none of which have been done.'
+        } else {
+          msg += ` of which ${nStillToDo} are still to do.`
+        }
+        msg += '\nAre you SURE you wish to delete them all?'
+      }
+      if (window.confirm(msg)) {
+        toDoArray.forEach((td) => {
+          td.destroy();
+        });
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
 }
 
 export default ToDo;
