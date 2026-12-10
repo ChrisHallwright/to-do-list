@@ -60,7 +60,8 @@ function toDoDiv() {
       toDoArray.forEach((td) => {
         td.destroy();
       });
-      window.location.reload();
+      const toDosDiv = listToDos(sel.value);
+      div.replaceChild(toDosDiv, div.childNodes[3]);
     }
   });
   div.appendChild(clearBtn);
@@ -111,7 +112,7 @@ function listToDos(coll) {
   })
 
   // Sort alphabetically
-  toDoArray.sort((a, b) => a.title.localeCompare(b.title) );
+  toDoArray.sort((a, b) => a.title.localeCompare(b.title));
 
   // Sort by any due date
   toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate });
