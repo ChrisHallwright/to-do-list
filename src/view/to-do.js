@@ -114,6 +114,9 @@ ToDo.prototype.display = function (selColl) {
   // the id with letters to ensure its validity as an id
   oneTD.id = `ID${this.id}`;
 
+  // Set priority as a dataset item for styling
+  oneTD.dataset.priority = this.priority;
+
   let el;
 
   el = document.createElement('input');
@@ -127,12 +130,6 @@ ToDo.prototype.display = function (selColl) {
 
   el = document.createElement('p');
   el.textContent = this.title;
-  oneTD.appendChild(el);
-
-  // Add priority, no visibility, for styling
-  el = document.createElement('p');
-  el.textContent = this.priority;
-  el.classList.add('priority');
   oneTD.appendChild(el);
 
   el = document.createElement('p');

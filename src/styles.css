@@ -113,6 +113,16 @@ div#content div[id] {
   grid-template-columns: 15px 1fr 35px;
 }
 
+/* Style based on priority */
+div#content div[id][data-priority='1'] {
+  color: red;
+  font-weight: bold;
+}
+div#content div[id][data-priority='2'] {
+  color: red;
+  font-style: italic;
+}
+
 div#content div[id] p {
   padding-left: 15px;
 }
@@ -121,11 +131,6 @@ div#content div[id]>p+p {
   grid-column: 2 / 3;
   font-size: small;
   color: grey;
-}
-
-div#content div[id]>p+p.priority {
-  grid-column: 3 / 4;
-  font-size: small;
 }
 
 div#content div[id]>button {
