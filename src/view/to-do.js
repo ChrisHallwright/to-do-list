@@ -129,6 +129,12 @@ ToDo.prototype.display = function (selColl) {
   el.textContent = this.title;
   oneTD.appendChild(el);
 
+  // Add priority, no visibility, for styling
+  el = document.createElement('p');
+  el.textContent = this.priority;
+  el.classList.add('priority');
+  oneTD.appendChild(el);
+
   el = document.createElement('p');
   let coll = this.collection;
   if (coll === selColl) {

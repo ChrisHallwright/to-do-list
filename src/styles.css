@@ -106,9 +106,9 @@ div.to-do>div {
 }
 
 div#content div[id] {
-  padding-top: 15px;
+  padding-top: 10px;
   border-top: solid white 5px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   display: grid;
   grid-template-columns: 15px 1fr 35px;
 }
@@ -121,6 +121,11 @@ div#content div[id]>p+p {
   grid-column: 2 / 3;
   font-size: small;
   color: grey;
+}
+
+div#content div[id]>p+p.priority {
+  grid-column: 3 / 4;
+  font-size: small;
 }
 
 div#content div[id]>button {
