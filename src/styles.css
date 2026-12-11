@@ -118,9 +118,17 @@ div#content div[id][data-priority='1'] {
   color: red;
   font-weight: bold;
 }
+
 div#content div[id][data-priority='2'] {
-  color: red;
-  font-style: italic;
+  color: orangered;
+}
+
+div#content div[id][data-priority='4'] {
+  color: grey;
+}
+
+div#content div[id][data-priority='5'] {
+  color: rgba(128, 128, 128, 0.6)
 }
 
 div#content div[id] p {

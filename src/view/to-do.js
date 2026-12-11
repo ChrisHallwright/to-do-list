@@ -92,6 +92,9 @@ function listToDos(coll) {
   // Sort alphabetically
   toDoArray.sort((a, b) => a.title.localeCompare(b.title));
 
+  // Sort by priority
+  toDoArray.sort((a, b) => a.priority - b.priority);
+
   // Sort by any due date
   toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate });
   toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate) });
