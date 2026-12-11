@@ -140,7 +140,7 @@ function collectionForm(coll = null) {
     fe.setAttribute('action', '');
     fe.textContent = 'Delete';
     fe.addEventListener('click', (e) => {
-      ToDo.loadAll()
+      ToDo.loadAll();
       if (!ToDo.clearAllForColl(coll.name)) {
         return;
       }
