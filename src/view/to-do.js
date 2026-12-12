@@ -77,16 +77,18 @@ function disableContext(boolSetting) {
   }
 }
 
+function comingDueDate() {
+  return addDays(startOfToday(), 4);
+}
+
 function listToDos(coll) {
   const toDosDiv = document.createElement('div');
   let toDoArray;
-  // Listing should include to-dos due before end of tomorrow from 
-  //   other collections
-  const dayPlus2 = addDays(startOfToday(), 2);
+  // Listing should include to-dos coming due from other collections
   toDoArray = ToDo.all.filter(td => {
     return td.collection === coll ||
       td.done === false && td.dueDate != null
-      && differenceInCalendarDays(dayPlus2, td.dueDate) > 0;
+      && differenceInCalendarDays(comingDueDate(), td.dueDate) > 0;
   })
 
   // Sort alphabetically
@@ -95,8 +97,11 @@ function listToDos(coll) {
   // Sort by priority
   toDoArray.sort((a, b) => a.priority - b.priority);
 
-  // Sort by any due date
-  toDoArray.sort((a, b) => { return !!b.dueDate - !!a.dueDate });
+  // Sort by any coming due date
+  toDoArray.sort((a, b) => {
+    return (!!b.dueDate && differenceInCalendarDays(comingDueDate(), b.dueDate) > 0)
+      - (!!a.dueDate && differenceInCalendarDays(comingDueDate(), a.dueDate) > 0)
+  });
   toDoArray.sort((a, b) => { return new Date(a.dueDate) - new Date(b.dueDate) });
 
   // Then sort so that done items appear last
