@@ -37,7 +37,19 @@ function toDoDiv() {
   clearBtn.addEventListener('click', (e) => {
     const sel = document.querySelector('#collection-filter');
     if (!ToDo.clearAllForColl(sel.value)) {
-      return;
+      // Allow clearing just the done ones
+      const doneArray = ToDo.all.filter(td => {
+        return td.collection === sel.value && td.done === true;
+      });
+      if (doneArray.length > 0) {
+        if (window.confirm('Just delete the DONE ones?')) {
+          doneArray.forEach((td) => td.destroy());
+        } else {
+          return;
+        }
+      } else {
+        return;
+      }
     }
     const toDosDiv = listToDos(sel.value);
     div.replaceChild(toDosDiv, div.childNodes[3]);

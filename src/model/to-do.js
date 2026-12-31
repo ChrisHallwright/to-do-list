@@ -53,32 +53,37 @@ class ToDo {
   static clearAllForColl(collName) {
     const toDoArray = ToDo.allForColl(collName);
     const nToDos = toDoArray.length;
-    if (nToDos > 0) {
-      const stillToDoArray = toDoArray.filter(td => {
-        return td.done === false;
-      });
-      const nStillToDo = stillToDoArray.length;
-      let msg = `For collection "${collName}" you have ${nToDos} to-dos`;
-      if (nStillToDo == 0) {
-        msg += ' all of which are done.\nOk to delete them all?'
-      } else {
-        if (nStillToDo == nToDos) {
-          msg += ' none of which have been done.'
-        } else {
-          msg += ` of which ${nStillToDo} are still to do.`
-        }
-        msg += '\nAre you SURE you wish to delete them all?'
-      }
-      if (window.confirm(msg)) {
-        toDoArray.forEach((td) => {
-          td.destroy();
-        });
+    if (nToDos === 0) {
+      return true;
+    } else {
+      const doneArray = toDoArray.filter(td => td.done === true);
+      const nDone = doneArray.length;
+      if (nDone == nToDos) {
+        doneArray.forEach((td) => td.destroy());
         return true;
       } else {
-        return false;
+        let msg = `Collection '${collName}' has ${nToDos} `;
+        if (nToDos === 1) {
+          msg += 'to-do.  Delete it?'
+        } else {
+          msg += 'to-dos';
+          if (nDone === 0) {
+            msg += ', none of which have been done.'
+          } else {
+            msg += `, of which only ${nDone} `
+            msg += nDone === 1 ? 'is done.' : 'are done.'
+          }
+          msg += '\nDelete them ALL?'
+        }
+        if (window.confirm(msg)) {
+          toDoArray.forEach((td) => {
+            td.destroy();
+          });
+          return true;
+        } else {
+          return false;
+        }
       }
-    } else {
-      return true;
     }
   }
 }
