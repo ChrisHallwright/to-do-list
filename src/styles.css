@@ -74,8 +74,7 @@ div.to-do button#clear {
   margin: 10px 0 10px 10px;
 }
 
-div.to-do button.add,
-div.collection button.add {
+div.to-do button.add {
   height: 30px;
   width: 30px;
   justify-self: right;
@@ -105,7 +104,7 @@ div.to-do>div {
   margin-left: 10px;
 }
 
-div#content div[id] {
+div.to-do div[id] {
   padding-top: 10px;
   border-top: solid white 5px;
   margin-bottom: 10px;
@@ -114,35 +113,35 @@ div#content div[id] {
 }
 
 /* Style based on priority */
-div#content div[id][data-priority='1'] {
+div.to-do div[id][data-priority='1'] {
   color: red;
   font-weight: bold;
 }
 
-div#content div[id][data-priority='2'] {
+div.to-do div[id][data-priority='2'] {
   color: orangered;
 }
 
-div#content div[id][data-priority='4'] {
+div.to-do div[id][data-priority='4'] {
   color: grey;
 }
 
-div#content div[id][data-priority='5'] {
+div.to-do div[id][data-priority='5'] {
   color: rgba(128, 128, 128, 0.6)
 }
 
-div#content div[id] p {
+div.to-do div[id] p {
   padding-left: 15px;
   padding-right: 5px;;
 }
 
-div#content div[id]>p+p {
+div.to-do div[id]>p+p {
   grid-column: 2 / 3;
   font-size: small;
   color: grey;
 }
 
-div#content div[id]>button {
+div.to-do div[id]>button {
   grid-column: 3 / 4;
   grid-row: 1 / 2;
   width: 24px;
@@ -161,7 +160,7 @@ form.active {
 
 form.active div.form-field {
   display: grid;
-  grid-template-columns: 96px 210px;
+  grid-template-columns: 96px 188px;
   margin-bottom: 10px;
 }
 
@@ -227,6 +226,33 @@ div.collection {
   grid-template-rows: 50px 1fr;
 }
 
+div.collection button.add {
+  height: 30px;
+  width: 30px;
+  justify-self: right;
+  margin: 10px 10px;
+}
+
+
 div.collection>div p.coll-name {
   width: 300px;
+}
+
+div.collection div[id] {
+  padding-top: 10px;
+  border-top: solid white 5px;
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1fr 35px;
+}
+
+div.collection div[id] p {
+  padding-left: 15px;
+  padding-right: 5px;;
+}
+
+div.collection div[id]>button {
+  grid-column: 2 / 3;
+  width: 24px;
+  height: 24px;
 }
