@@ -54,7 +54,8 @@ function toDoDiv() {
     const frm = toDoForm(sel.value);
     newDiv.appendChild(frm);
     disableContext(true);
-    div.appendChild(newDiv);
+    //div.appendChild(newDiv);
+    addBtn.insertAdjacentElement('afterend', newDiv);
 
     // Focus on first input when DOM loaded
     const firstInput = document.querySelector('input#title');
