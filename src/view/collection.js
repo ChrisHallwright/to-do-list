@@ -22,7 +22,7 @@ function collectionDiv() {
     newDiv.id = 'new';
     const frm = collectionForm();
     newDiv.appendChild(frm);
-    div.appendChild(newDiv);
+    addBtn.insertAdjacentElement('afterend', newDiv);
 
     // Focus on first input when DOM loaded
     const firstInput = document.querySelector('input#name');
@@ -128,6 +128,10 @@ function collectionForm(coll = null) {
   fe.textContent = 'Cancel';
   fe.addEventListener('click', (e) => {
     frm.classList.remove('active');
+    const newDiv = document.querySelector('div#new');
+    if (newDiv) {
+      newDiv.remove();
+    }
     e.preventDefault();
   });
   btnDiv.appendChild(fe);
