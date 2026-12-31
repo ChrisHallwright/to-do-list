@@ -49,8 +49,12 @@ function disableContext(boolSetting) {
 function listCollections() {
   const collectionsDiv = document.createElement('div');
 
+  // Sort alphabetically
+  const collArray = Collection.all;
+  collArray.sort((a, b) => a.name.localeCompare(b.name));
+  
   let c;
-  for (c of Collection.all) {
+  for (c of collArray) {
     collectionsDiv.appendChild(c.display());
   }
 
