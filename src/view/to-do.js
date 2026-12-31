@@ -54,7 +54,6 @@ function toDoDiv() {
     const frm = toDoForm(sel.value);
     newDiv.appendChild(frm);
     disableContext(true);
-    //div.appendChild(newDiv);
     addBtn.insertAdjacentElement('afterend', newDiv);
 
     // Focus on first input when DOM loaded
@@ -134,6 +133,10 @@ ToDo.prototype.display = function (selColl) {
   el.addEventListener('change', (e) => {
     this.done = !this.done;
     this.store();
+    // Re-sort so done items move to bottom
+    const toDosDiv = listToDos(selColl);
+    const div = document.querySelector('div.to-do')
+    div.replaceChild(toDosDiv, div.childNodes[3]);
   });
   oneTD.appendChild(el);
 
