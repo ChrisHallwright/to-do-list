@@ -22,6 +22,7 @@ function collectionDiv() {
     newDiv.id = 'new';
     const frm = collectionForm();
     newDiv.appendChild(frm);
+    disableContext(true);
     addBtn.insertAdjacentElement('afterend', newDiv);
 
     // Focus on first input when DOM loaded
@@ -36,6 +37,13 @@ function collectionDiv() {
   div.appendChild(l);
 
   return div;
+}
+
+function disableContext(boolSetting) {
+  for (let b of document.querySelectorAll(
+    'button:not(.form-buttons>button)')) {
+    b.disabled = boolSetting;
+  }
 }
 
 function listCollections() {
@@ -70,6 +78,7 @@ Collection.prototype.display = function () {
   el.textContent = '...';
   el.addEventListener('click', (e) => {
     let frm = collectionForm(this);
+    disableContext(true);
     oneColl.appendChild(frm);
   })
   oneColl.appendChild(el);
@@ -117,6 +126,7 @@ function collectionForm(coll = null) {
     setParameter('collection-in-use', coll.name);
 
     frm.classList.remove('active');
+    disableContext(false);
   });
   btnDiv.appendChild(fe);
 
@@ -128,6 +138,7 @@ function collectionForm(coll = null) {
   fe.textContent = 'Cancel';
   fe.addEventListener('click', (e) => {
     frm.classList.remove('active');
+    disableContext(false);
     const newDiv = document.querySelector('div#new');
     if (newDiv) {
       newDiv.remove();
