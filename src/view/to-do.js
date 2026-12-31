@@ -181,6 +181,11 @@ ToDo.prototype.display = function (selColl) {
   })
   oneTD.appendChild(el);
 
+  // Add p to second row, third column so that detail form is 
+  // opened below full item
+  el = document.createElement('p');
+  oneTD.appendChild(el);
+
   return oneTD;
 };
 
