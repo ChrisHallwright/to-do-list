@@ -133,6 +133,7 @@ div#content div[id][data-priority='5'] {
 
 div#content div[id] p {
   padding-left: 15px;
+  padding-right: 5px;;
 }
 
 div#content div[id]>p+p {
@@ -143,7 +144,10 @@ div#content div[id]>p+p {
 
 div#content div[id]>button {
   grid-column: 3 / 4;
+  grid-row: 1 / 2;
   width: 24px;
+  height: 24px;
+  align-self: center;
 }
 
 form {
