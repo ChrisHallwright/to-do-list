@@ -52,7 +52,7 @@ function listCollections() {
   // Sort alphabetically
   const collArray = Collection.all;
   collArray.sort((a, b) => a.name.localeCompare(b.name));
-  
+
   let c;
   for (c of collArray) {
     collectionsDiv.appendChild(c.display());
@@ -63,7 +63,7 @@ function listCollections() {
 
 Collection.prototype.display = function () {
   let oneColl = document.createElement('div');
-  oneColl.id = `ID${this.name}`;
+  oneColl.id = `ID${this.name.replaceAll(' ', '_')}`;
 
   let el;
 
@@ -115,18 +115,31 @@ function collectionForm(coll = null) {
   fe.setAttribute('action', '#');
   fe.textContent = 'Save';
   fe.addEventListener('click', (e) => {
-
     if (!frm.reportValidity()) {
       return;
     }
     if (newColl) {
       const enteredName = document.querySelector(`div#new input[name="name"]`).value;
       coll = new Collection(enteredName);
+      coll.store();
     } else {
-      coll.name = document.querySelector(`div#ID${coll.name} input[name="name"]`).value;
+      const newName = document.querySelector(
+        `div#ID${coll.name.replaceAll(' ', '_')} input[name="name"]`).value;
+      if (coll.name !== newName) {
+        // Collections are identified by name so delete old one, add new collection, 
+        // and migrate any to-dos from old to new
+        const oldName = coll.name;
+        coll.destroy();
+        coll = new Collection(newName);
+        coll.store();
+        ToDo.loadAll();
+        let toDosForColl = ToDo.all.filter(td => td.collection === oldName);
+        toDosForColl.forEach(td => {
+          td.collection = newName;
+          td.store();
+        });
+      }
     }
-
-    coll.store();
     setParameter('collection-in-use', coll.name);
 
     frm.classList.remove('active');
