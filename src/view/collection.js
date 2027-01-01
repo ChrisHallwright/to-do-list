@@ -1,6 +1,7 @@
 import Collection from "../model/collection.js";
 import ToDo from "../model/to-do.js";
 import { setParameter, getParameter } from '../model/parameter.js';
+import toDoDiv from './to-do.js';
 
 Collection.loadAll();
 if (Collection.all.length == 0) {
@@ -20,8 +21,7 @@ function collectionDiv() {
   addBtn.addEventListener('click', (e) => {
     const newDiv = document.createElement('div');
     newDiv.id = 'new';
-    const frm = collectionForm();
-    newDiv.appendChild(frm);
+    newDiv.appendChild(collectionForm());
     disableContext(true);
     addBtn.insertAdjacentElement('afterend', newDiv);
 
@@ -70,6 +70,16 @@ Collection.prototype.display = function () {
   el = document.createElement('p');
   el.classList.add('coll-name');
   el.textContent = this.name;
+  el.addEventListener('click', (e) => {
+    setParameter('collection-in-use', this.name);
+    const content = document.querySelector('#content');
+    content.replaceChild(toDoDiv(), content.childNodes[0]);
+    const toDoBtn = document.querySelector('#to-do');
+    const collectionsBtn = document.querySelector('#collections');
+    collectionsBtn.hidden = false;
+    toDoBtn.hidden = true;
+  });
+
   oneColl.appendChild(el);
 
   el = document.createElement('button');
